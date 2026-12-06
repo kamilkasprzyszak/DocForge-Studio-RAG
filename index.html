@@ -1,0 +1,1489 @@
+<!DOCTYPE html>
+<html lang="pl">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>DOCFORGE // Institutional Context &amp; Manual Terminal</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500;600&family=IBM+Plex+Sans:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      --bg-void: #060709;
+      --bg-panel: #0b0d11;
+      --bg-elevated: #101319;
+      --bg-input: #07090c;
+      --bg-hover: #161a22;
+
+      --line: #1f242f;
+      --line-strong: #323949;
+      --line-focus: #f59e0b;
+
+      --text-primary: #f3f4f6;
+      --text-secondary: #a1a9b8;
+      --text-muted: #687285;
+
+      /* Akcenty: BlackRock Platinum White + Bloomberg Terminal Amber */
+      --platinum: #f4f5f7;
+      --platinum-hover: #ffffff;
+      --amber: #f59e0b;
+      --amber-dim: rgba(245, 158, 11, 0.11);
+      --emerald: #10b981;
+      --emerald-dim: rgba(16, 185, 129, 0.11);
+      --crimson: #ef4444;
+      --crimson-dim: rgba(239, 68, 68, 0.12);
+
+      --font-sans: 'IBM Plex Sans', 'Segoe UI', -apple-system, sans-serif;
+      --font-mono: 'IBM Plex Mono', Consolas, 'Cascadia Code', monospace;
+    }
+
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+
+    html, body {
+      background: var(--bg-void);
+      color: var(--text-primary);
+      font-family: var(--font-sans);
+      font-size: 14px;
+      line-height: 1.5;
+      -webkit-font-smoothing: antialiased;
+      min-height: 100vh;
+    }
+
+    /* Subtelna siatka architektoniczna w tle */
+    body {
+      background-image:
+        linear-gradient(to right, rgba(255,255,255,0.015) 1px, transparent 1px),
+        linear-gradient(to bottom, rgba(255,255,255,0.015) 1px, transparent 1px);
+      background-size: 48px 48px;
+      display: flex;
+      flex-direction: column;
+    }
+
+    /* =========================================================
+       TOP TELEMETRY BAR (BLOOMBERG / ALADDIN HEADER)
+       ========================================================= */
+    .topbar {
+      background: var(--bg-panel);
+      border-bottom: 1px solid var(--line);
+      padding: 0 24px;
+      height: 54px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 16px;
+      position: sticky;
+      top: 0;
+      z-index: 50;
+    }
+
+    .brand-cluster {
+      display: flex;
+      align-items: center;
+      gap: 16px;
+    }
+
+    .brand-mark {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      font-weight: 700;
+      font-size: 0.98rem;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      color: var(--platinum);
+    }
+
+    .brand-square {
+      width: 12px;
+      height: 12px;
+      background: var(--amber);
+      display: inline-block;
+    }
+
+    .brand-divider {
+      width: 1px;
+      height: 20px;
+      background: var(--line-strong);
+    }
+
+    .brand-sub {
+      font-family: var(--font-mono);
+      font-size: 0.74rem;
+      color: var(--text-secondary);
+      letter-spacing: 0.04em;
+    }
+
+    .topbar-right {
+      display: flex;
+      align-items: center;
+      gap: 18px;
+    }
+
+    .sys-pill {
+      display: flex;
+      align-items: center;
+      gap: 7px;
+      font-family: var(--font-mono);
+      font-size: 0.72rem;
+      color: var(--text-secondary);
+      padding: 4px 10px;
+      border: 1px solid var(--line);
+      background: var(--bg-void);
+      letter-spacing: 0.05em;
+    }
+
+    .status-dot {
+      width: 7px;
+      height: 7px;
+      background: var(--emerald);
+      box-shadow: 0 0 8px rgba(16, 185, 129, 0.65);
+    }
+
+    .project-field {
+      display: flex;
+      align-items: center;
+      border: 1px solid var(--line-strong);
+      background: var(--bg-input);
+      height: 34px;
+    }
+
+    .project-field span {
+      font-family: var(--font-mono);
+      font-size: 0.7rem;
+      color: var(--amber);
+      padding: 0 10px;
+      border-right: 1px solid var(--line);
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      height: 100%;
+      display: flex;
+      align-items: center;
+      background: rgba(245, 158, 11, 0.06);
+    }
+
+    .project-field input {
+      border: none;
+      background: transparent;
+      color: var(--platinum);
+      font-family: var(--font-mono);
+      font-size: 0.82rem;
+      font-weight: 500;
+      padding: 0 12px;
+      width: 175px;
+      height: 100%;
+    }
+    .project-field input:focus { outline: none; background: var(--bg-elevated); }
+
+    /* =========================================================
+       KPI LEDGER STRIP (4-COLUMN METRICS)
+       ========================================================= */
+    .kpi-strip {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      border-bottom: 1px solid var(--line);
+      background: var(--bg-panel);
+    }
+
+    @media (max-width: 900px) {
+      .kpi-strip { grid-template-columns: repeat(2, 1fr); }
+      .topbar { height: auto; padding: 12px 16px; flex-wrap: wrap; }
+      .brand-sub { display: none; }
+    }
+
+    .kpi-cell {
+      padding: 16px 24px;
+      border-right: 1px solid var(--line);
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      gap: 4px;
+    }
+    .kpi-cell:last-child { border-right: none; }
+
+    .kpi-label {
+      font-family: var(--font-mono);
+      font-size: 0.69rem;
+      text-transform: uppercase;
+      letter-spacing: 0.1em;
+      color: var(--text-secondary);
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+    }
+
+    .kpi-index { color: var(--amber); font-weight: 600; }
+
+    .kpi-value {
+      font-family: var(--font-mono);
+      font-size: 1.55rem;
+      font-weight: 600;
+      color: var(--platinum);
+      font-variant-numeric: tabular-nums;
+      letter-spacing: -0.02em;
+      margin: 2px 0;
+    }
+
+    .kpi-sub {
+      font-size: 0.76rem;
+      color: var(--text-muted);
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .context-meter {
+      flex: 1;
+      height: 3px;
+      background: var(--line);
+      max-width: 90px;
+      overflow: hidden;
+    }
+    .context-meter-fill {
+      height: 100%;
+      width: 0%;
+      background: var(--amber);
+      transition: width 0.3s ease;
+    }
+
+    /* =========================================================
+       MAIN ARCHITECTURAL WORKSPACE (2-PANE SPLIT)
+       ========================================================= */
+    .workspace {
+      display: grid;
+      grid-template-columns: 490px 1fr;
+      flex: 1;
+      min-height: calc(100vh - 145px);
+    }
+
+    @media (max-width: 1120px) {
+      .workspace { grid-template-columns: 1fr; }
+    }
+
+    .pane-left {
+      border-right: 1px solid var(--line);
+      background: var(--bg-panel);
+      display: flex;
+      flex-direction: column;
+    }
+
+    .pane-right {
+      background: var(--bg-void);
+      display: flex;
+      flex-direction: column;
+      min-width: 0;
+    }
+
+    .module {
+      padding: 22px 24px;
+      border-bottom: 1px solid var(--line);
+    }
+
+    .module-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: baseline;
+      margin-bottom: 16px;
+    }
+
+    .module-title {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      font-size: 0.84rem;
+      font-weight: 600;
+      text-transform: uppercase;
+      letter-spacing: 0.09em;
+      color: var(--platinum);
+    }
+
+    .module-num {
+      font-family: var(--font-mono);
+      font-size: 0.72rem;
+      color: var(--amber);
+      border: 1px solid rgba(245, 158, 11, 0.35);
+      background: var(--amber-dim);
+      padding: 1px 6px;
+    }
+
+    .module-tag {
+      font-family: var(--font-mono);
+      font-size: 0.68rem;
+      color: var(--text-muted);
+      letter-spacing: 0.06em;
+      text-transform: uppercase;
+    }
+
+    /* =========================================================
+       FORM CONTROLS (SHARP ARCHITECTURAL)
+       ========================================================= */
+    .field-group { margin-bottom: 14px; }
+
+    label.field-label {
+      display: block;
+      font-family: var(--font-mono);
+      font-size: 0.7rem;
+      text-transform: uppercase;
+      letter-spacing: 0.07em;
+      color: var(--text-secondary);
+      margin-bottom: 6px;
+    }
+
+    input[type="text"], input[type="number"], select {
+      width: 100%;
+      height: 38px;
+      padding: 0 12px;
+      background: var(--bg-input);
+      border: 1px solid var(--line-strong);
+      border-radius: 2px;
+      color: var(--text-primary);
+      font-family: var(--font-mono);
+      font-size: 0.82rem;
+      transition: border-color 0.15s, background 0.15s;
+    }
+
+    select {
+      font-family: var(--font-sans);
+      font-size: 0.84rem;
+      cursor: pointer;
+    }
+
+    input:focus, select:focus {
+      outline: none;
+      border-color: var(--amber);
+      background: var(--bg-elevated);
+    }
+
+    .grid-3 {
+      display: grid;
+      grid-template-columns: 1.3fr 1.2fr 0.75fr;
+      gap: 10px;
+      margin-bottom: 12px;
+    }
+    @media (max-width: 560px) { .grid-3 { grid-template-columns: 1fr; } }
+
+    .chk-row {
+      display: flex;
+      align-items: center;
+      gap: 9px;
+      font-size: 0.8rem;
+      color: var(--text-secondary);
+      margin: 4px 0 16px;
+      cursor: pointer;
+      user-select: none;
+    }
+    .chk-row input[type="checkbox"] {
+      appearance: none;
+      width: 14px;
+      height: 14px;
+      border: 1px solid var(--line-strong);
+      background: var(--bg-input);
+      cursor: pointer;
+      position: relative;
+      flex-shrink: 0;
+    }
+    .chk-row input[type="checkbox"]:checked {
+      background: var(--amber);
+      border-color: var(--amber);
+    }
+    .chk-row input[type="checkbox"]:checked::after {
+      content: "";
+      position: absolute;
+      left: 4px; top: 1px;
+      width: 4px; height: 8px;
+      border: solid #050505;
+      border-width: 0 2px 2px 0;
+      transform: rotate(45deg);
+    }
+
+    /* =========================================================
+       INSTITUTIONAL BUTTON SYSTEM
+       ========================================================= */
+    .btn-row { display: flex; gap: 8px; flex-wrap: wrap; }
+
+    button {
+      height: 38px;
+      padding: 0 16px;
+      border-radius: 2px;
+      font-family: var(--font-sans);
+      font-size: 0.8rem;
+      font-weight: 600;
+      letter-spacing: 0.05em;
+      text-transform: uppercase;
+      cursor: pointer;
+      transition: all 0.14s ease;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      border: 1px solid transparent;
+    }
+
+    button:disabled { opacity: 0.4; cursor: not-allowed; }
+
+    /* BlackRock Primary: Pure Platinum White z czarnym tekstem */
+    .btn-primary {
+      background: var(--platinum);
+      color: #060709;
+      border-color: var(--platinum);
+    }
+    .btn-primary:hover:not(:disabled) {
+      background: var(--platinum-hover);
+      box-shadow: 0 0 0 1px var(--platinum-hover);
+    }
+
+    /* Bloomberg Command Accent: Subtelny Amber obrys */
+    .btn-amber {
+      background: var(--amber-dim);
+      color: var(--amber);
+      border-color: rgba(245, 158, 11, 0.45);
+    }
+    .btn-amber:hover:not(:disabled) {
+      background: var(--amber);
+      color: #060709;
+    }
+
+    /* Ghost / Architectural Secondary */
+    .btn-ghost {
+      background: var(--bg-elevated);
+      color: var(--text-primary);
+      border-color: var(--line-strong);
+    }
+    .btn-ghost:hover:not(:disabled) {
+      background: var(--bg-hover);
+      border-color: var(--text-secondary);
+    }
+
+    .btn-danger {
+      background: transparent;
+      color: #f87171;
+      border-color: rgba(239, 68, 68, 0.35);
+    }
+    .btn-danger:hover:not(:disabled) {
+      background: var(--crimson-dim);
+      border-color: var(--crimson);
+    }
+
+    .btn-xs {
+      height: 26px;
+      padding: 0 9px;
+      font-family: var(--font-mono);
+      font-size: 0.69rem;
+      letter-spacing: 0.04em;
+    }
+
+    /* =========================================================
+       LIVE TELEMETRY PROGRESS & URL DISCOVERY
+       ========================================================= */
+    .telemetry-box {
+      display: none;
+      margin-top: 16px;
+      padding: 14px;
+      background: var(--bg-void);
+      border: 1px solid var(--line-strong);
+      border-left: 2px solid var(--amber);
+    }
+
+    .telemetry-head {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      font-family: var(--font-mono);
+      font-size: 0.75rem;
+      margin-bottom: 10px;
+    }
+
+    .track {
+      width: 100%;
+      height: 4px;
+      background: var(--line);
+      margin-bottom: 9px;
+      overflow: hidden;
+    }
+    .track-fill {
+      height: 100%;
+      width: 0%;
+      background: var(--amber);
+      transition: width 0.25s ease;
+    }
+
+    .telemetry-url {
+      font-family: var(--font-mono);
+      font-size: 0.72rem;
+      color: var(--text-muted);
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
+
+    .discover-drawer {
+      display: none;
+      margin-top: 16px;
+      border: 1px solid var(--line-strong);
+      background: var(--bg-void);
+      padding: 14px;
+    }
+
+    .discover-scroll {
+      max-height: 200px;
+      overflow-y: auto;
+      border: 1px solid var(--line);
+      margin: 10px 0;
+      background: #040507;
+    }
+
+    .disc-row {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      padding: 6px 10px;
+      border-bottom: 1px solid rgba(255,255,255,0.04);
+      font-family: var(--font-mono);
+      font-size: 0.74rem;
+      color: var(--text-secondary);
+      cursor: pointer;
+    }
+    .disc-row:hover { background: var(--bg-elevated); color: var(--platinum); }
+    .disc-row span { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+
+    /* =========================================================
+       DROPZONE & REPO SCANNER
+       ========================================================= */
+    .drop-surface {
+      border: 1px dashed var(--line-strong);
+      background: var(--bg-input);
+      padding: 22px 18px;
+      text-align: center;
+      cursor: pointer;
+      transition: all 0.15s ease;
+      margin-bottom: 10px;
+      position: relative;
+    }
+
+    .drop-surface:hover, .drop-surface.dragover {
+      border-color: var(--amber);
+      background: var(--amber-dim);
+    }
+
+    .drop-surface .drop-title {
+      font-size: 0.86rem;
+      font-weight: 600;
+      color: var(--platinum);
+      letter-spacing: 0.02em;
+      margin-bottom: 4px;
+    }
+
+    .drop-surface .drop-ext {
+      font-family: var(--font-mono);
+      font-size: 0.71rem;
+      color: var(--text-muted);
+    }
+
+    .or-rule {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      margin: 16px 0 12px;
+      font-family: var(--font-mono);
+      font-size: 0.68rem;
+      color: var(--text-muted);
+      text-transform: uppercase;
+      letter-spacing: 0.08em;
+    }
+    .or-rule::before, .or-rule::after {
+      content: "";
+      flex: 1;
+      height: 1px;
+      background: var(--line);
+    }
+
+    /* =========================================================
+       PORTFOLIO / SOURCE LEDGER TABLE
+       ========================================================= */
+    .ledger-empty {
+      font-family: var(--font-mono);
+      font-size: 0.76rem;
+      color: var(--text-muted);
+      padding: 12px 0 4px;
+    }
+
+    .ledger-list {
+      display: flex;
+      flex-direction: column;
+      border: 1px solid var(--line);
+      background: var(--bg-void);
+    }
+
+    .ledger-row {
+      display: grid;
+      grid-template-columns: 22px 54px 1fr auto auto;
+      align-items: center;
+      gap: 10px;
+      padding: 9px 12px;
+      border-bottom: 1px solid var(--line);
+      font-size: 0.81rem;
+    }
+    .ledger-row:last-child { border-bottom: none; }
+    .ledger-row.off { opacity: 0.4; }
+
+    .ledger-type {
+      font-family: var(--font-mono);
+      font-size: 0.68rem;
+      font-weight: 600;
+      color: var(--amber);
+      border: 1px solid rgba(245, 158, 11, 0.3);
+      padding: 1px 5px;
+      text-align: center;
+    }
+
+    .ledger-name {
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+      color: var(--text-primary);
+      font-weight: 500;
+    }
+
+    .ledger-vol {
+      font-family: var(--font-mono);
+      font-size: 0.73rem;
+      color: var(--text-secondary);
+      font-variant-numeric: tabular-nums;
+      white-space: nowrap;
+    }
+
+    /* =========================================================
+       RIGHT PANE: EXPORT MATRIX & INSPECTOR TERMINAL
+       ========================================================= */
+    .inspector-toolbar {
+      padding: 16px 24px;
+      background: var(--bg-panel);
+      border-bottom: 1px solid var(--line);
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 14px;
+      flex-wrap: wrap;
+    }
+
+    .export-group {
+      display: flex;
+      gap: 8px;
+      flex-wrap: wrap;
+      align-items: center;
+    }
+
+    .rag-params {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      font-family: var(--font-mono);
+      font-size: 0.72rem;
+      color: var(--text-secondary);
+    }
+
+    .rag-params input {
+      width: 76px;
+      height: 32px;
+      padding: 0 8px;
+      text-align: right;
+    }
+
+    .inspector-subbar {
+      padding: 0 24px;
+      height: 42px;
+      background: var(--bg-elevated);
+      border-bottom: 1px solid var(--line);
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 12px;
+    }
+
+    .view-switches {
+      display: flex;
+      height: 100%;
+    }
+
+    .view-tab {
+      height: 100%;
+      padding: 0 16px;
+      background: transparent;
+      border: none;
+      border-right: 1px solid var(--line);
+      border-bottom: 2px solid transparent;
+      border-radius: 0;
+      font-family: var(--font-mono);
+      font-size: 0.73rem;
+      color: var(--text-secondary);
+      letter-spacing: 0.06em;
+    }
+    .view-tab:hover { color: var(--platinum); background: rgba(255,255,255,0.02); }
+    .view-tab.active {
+      color: var(--amber);
+      border-bottom-color: var(--amber);
+      background: var(--bg-void);
+    }
+
+    .inspector-meta {
+      font-family: var(--font-mono);
+      font-size: 0.71rem;
+      color: var(--text-muted);
+    }
+
+    .terminal-viewport {
+      flex: 1;
+      padding: 24px;
+      overflow-y: auto;
+      max-height: calc(100vh - 285px);
+      min-height: 460px;
+      font-family: var(--font-mono);
+      font-size: 0.81rem;
+      line-height: 1.65;
+      color: #d1d7e0;
+      white-space: pre-wrap;
+      word-break: break-word;
+      background: #050608;
+    }
+
+    .empty-terminal {
+      height: 100%;
+      min-height: 360px;
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+      border: 1px solid var(--line);
+      padding: 36px;
+      background: rgba(11, 13, 17, 0.6);
+      max-width: 680px;
+      margin: 24px auto;
+    }
+
+    .empty-terminal .et-code {
+      font-family: var(--font-mono);
+      font-size: 0.72rem;
+      color: var(--amber);
+      letter-spacing: 0.1em;
+      margin-bottom: 10px;
+    }
+
+    .empty-terminal h3 {
+      font-family: var(--font-sans);
+      font-size: 1.15rem;
+      font-weight: 500;
+      color: var(--platinum);
+      margin-bottom: 10px;
+    }
+
+    .empty-terminal p {
+      font-family: var(--font-sans);
+      font-size: 0.86rem;
+      color: var(--text-secondary);
+      line-height: 1.6;
+    }
+
+    .terminal-footer {
+      height: 32px;
+      padding: 0 24px;
+      border-top: 1px solid var(--line);
+      background: var(--bg-panel);
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      font-family: var(--font-mono);
+      font-size: 0.69rem;
+      color: var(--text-muted);
+      letter-spacing: 0.04em;
+    }
+
+    /* Scrollbar w stylu terminalowym */
+    ::-webkit-scrollbar { width: 8px; height: 8px; }
+    ::-webkit-scrollbar-track { background: var(--bg-void); }
+    ::-webkit-scrollbar-thumb { background: #232936; }
+    ::-webkit-scrollbar-thumb:hover { background: #384152; }
+
+    /* Powiadomienie instytucjonalne */
+    .toast {
+      position: fixed;
+      bottom: 24px;
+      right: 24px;
+      background: var(--bg-elevated);
+      color: var(--platinum);
+      border: 1px solid var(--line-strong);
+      border-left: 3px solid var(--amber);
+      padding: 12px 18px;
+      font-family: var(--font-mono);
+      font-size: 0.78rem;
+      box-shadow: 0 16px 40px rgba(0, 0, 0, 0.75);
+      display: none;
+      z-index: 999;
+      max-width: 460px;
+    }
+  </style>
+</head>
+<body>
+
+  <!-- TOP INSTITUTIONAL HEADER -->
+  <header class="topbar">
+    <div class="brand-cluster">
+      <div class="brand-mark">
+        <span class="brand-square"></span>
+        <span>DOCFORGE</span>
+      </div>
+      <div class="brand-divider"></div>
+      <span class="brand-sub">CONTEXT &amp; KNOWLEDGE EXTRACTION TERMINAL</span>
+    </div>
+
+    <div class="topbar-right">
+      <div class="project-field">
+        <span>OUTPUT ID</span>
+        <input type="text" id="projectName" value="manual_ai" onchange="saveSettings()" spellcheck="false" />
+      </div>
+
+      <div class="sys-pill">
+        <span class="status-dot"></span>
+        <span id="liveClock">LOCAL // 127.0.0.1:8000</span>
+      </div>
+    </div>
+  </header>
+
+  <!-- 4-COLUMN KPI TELEMETRY BAR -->
+  <section class="kpi-strip">
+    <div class="kpi-cell">
+      <div class="kpi-label"><span>PAYLOAD VOLUME (CHARS)</span><span class="kpi-index">01</span></div>
+      <div class="kpi-value" id="statChars">0</div>
+      <div class="kpi-sub" id="statSourcesCount">ACTIVE SOURCES: 0 / 0</div>
+    </div>
+
+    <div class="kpi-cell">
+      <div class="kpi-label"><span>ESTIMATED LLM TOKENS</span><span class="kpi-index">02</span></div>
+      <div class="kpi-value" id="statTokens">0</div>
+      <div class="kpi-sub">
+        <div class="context-meter"><div class="context-meter-fill" id="tokenMeter"></div></div>
+        <span id="statContextFit">AWAITING PAYLOAD</span>
+      </div>
+    </div>
+
+    <div class="kpi-cell">
+      <div class="kpi-label"><span>VECTOR RAG SEGMENTS</span><span class="kpi-index">03</span></div>
+      <div class="kpi-value" id="statChunks">0</div>
+      <div class="kpi-sub">SEMANTIC HEADER &amp; CODE LOCK</div>
+    </div>
+
+    <div class="kpi-cell">
+      <div class="kpi-label"><span>LOCAL REPOSITORY TARGET</span><span class="kpi-index">04</span></div>
+      <div class="kpi-value" style="font-size: 1.05rem; padding-top: 6px; color: var(--amber);">/output_manuals</div>
+      <div class="kpi-sub">UTF-8 MARKDOWN &amp; JSONL READY</div>
+    </div>
+  </section>
+
+  <!-- 2-PANE WORKSTATION -->
+  <main class="workspace">
+
+    <!-- LEFT PANE: INGESTION MODULES & SOURCE LEDGER -->
+    <aside class="pane-left">
+
+      <!-- MODULE 01: WEB EXTRACTION -->
+      <div class="module">
+        <div class="module-header">
+          <div class="module-title">
+            <span class="module-num">01</span>
+            <span>Dokumentacja WWW</span>
+          </div>
+          <span class="module-tag">SITEMAP // CRAWLER // .MD</span>
+        </div>
+
+        <div class="field-group">
+          <label class="field-label" for="webUrl">Target URL / Sitemap XML</label>
+          <input type="text" id="webUrl" value="https://takeprofit.com/docs/sitemap.xml" placeholder="https://docs.domena.com/... lub .../sitemap.xml" spellcheck="false" />
+        </div>
+
+        <div class="grid-3">
+          <div>
+            <label class="field-label" for="pathFilter">Filtr ścieżki</label>
+            <input type="text" id="pathFilter" value="/docs/indie/" placeholder="/docs/api/" spellcheck="false" />
+          </div>
+          <div>
+            <label class="field-label" for="crawlMode">Tryb silnika</label>
+            <select id="crawlMode">
+              <option value="auto" selected>Auto (Sitemap + Linki)</option>
+              <option value="single">Pojedynczy URL</option>
+              <option value="links">Głęboki skaner linków</option>
+            </select>
+          </div>
+          <div>
+            <label class="field-label" for="maxPages">Limit stron</label>
+            <input type="number" id="maxPages" value="50" min="1" max="1000" />
+          </div>
+        </div>
+
+        <label class="chk-row">
+          <input type="checkbox" id="replaceOnCrawl" />
+          <span>Zastąp bieżący portfel źródeł nowym pobraniem</span>
+        </label>
+
+        <div class="btn-row">
+          <button id="btnCrawl" class="btn-primary" onclick="startCrawl()" style="flex: 1.4;">Pobierz i scal manual</button>
+          <button id="btnDiscover" class="btn-ghost" onclick="discoverPages()" style="flex: 1;">Indeksuj podstrony</button>
+        </div>
+
+        <!-- LIVE TELEMETRY -->
+        <div id="progressPanel" class="telemetry-box">
+          <div class="telemetry-head">
+            <span id="progressPhase" style="color:var(--platinum);">INICJALIZACJA...</span>
+            <div style="display:flex;align-items:center;gap:10px;">
+              <span id="progressCount" style="color:var(--amber);">0 / 0</span>
+              <button class="btn-danger btn-xs" onclick="stopActiveCrawl()">STOP</button>
+            </div>
+          </div>
+          <div class="track"><div id="progressBar" class="track-fill"></div></div>
+          <div id="progressUrl" class="telemetry-url"></div>
+        </div>
+
+        <!-- DISCOVERED URL SELECTOR -->
+        <div id="discoverBox" class="discover-drawer">
+          <div style="display:flex;justify-content:space-between;align-items:center;gap:8px;flex-wrap:wrap;">
+            <span id="discoverTitle" style="font-family:var(--font-mono);font-size:0.74rem;color:var(--amber);">WYKRYTE ADRESY:</span>
+            <div style="display:flex;gap:5px;">
+              <button class="btn-ghost btn-xs" onclick="toggleAllDiscovered(true)">ALL</button>
+              <button class="btn-ghost btn-xs" onclick="toggleAllDiscovered(false)">NONE</button>
+              <button class="btn-ghost btn-xs" onclick="document.getElementById('discoverBox').style.display='none'">ZAMKNIJ</button>
+            </div>
+          </div>
+          <div id="llmsBanner" style="display:none;margin-top:8px;padding:8px 10px;background:var(--emerald-dim);border:1px solid rgba(16,185,129,0.4);font-family:var(--font-mono);font-size:0.73rem;color:#6ee7b7;"></div>
+          <div id="discoverList" class="discover-scroll"></div>
+          <button class="btn-amber" onclick="crawlSelectedDiscovered()" style="width:100%;">Pobierz zaznaczone adresy</button>
+        </div>
+      </div>
+
+      <!-- MODULE 02: LOCAL FILES & CODE REPOSITORIES -->
+      <div class="module">
+        <div class="module-header">
+          <div class="module-title">
+            <span class="module-num">02</span>
+            <span>Dokumenty &amp; Repozytoria Kodu</span>
+          </div>
+          <span class="module-tag">PDF // DOCX // AST-PACK</span>
+        </div>
+
+        <div class="drop-surface" id="dropzone" onclick="document.getElementById('fileInput').click()">
+          <div class="drop-title">UPUŚĆ PLIKI MANUALI LUB SKRYPTÓW TUTAJ</div>
+          <div class="drop-ext">.PDF &middot; .DOCX &middot; .MD &middot; .PY &middot; .PINE &middot; .MQ5 &middot; .SOL &middot; .TS &middot; .RS &middot; .JSON</div>
+          <input type="file" id="fileInput" multiple style="display:none" onchange="handleFiles(this.files)" />
+          <input type="file" id="dirInput" webkitdirectory directory multiple style="display:none" onchange="handleFiles(this.files)" />
+        </div>
+
+        <div class="btn-row">
+          <button class="btn-ghost btn-xs" style="flex:1;height:32px;" onclick="document.getElementById('fileInput').click()">WYBIERZ PLIKI</button>
+          <button class="btn-ghost btn-xs" style="flex:1;height:32px;" onclick="document.getElementById('dirInput').click()">WYBIERZ CAŁY KATALOG</button>
+        </div>
+
+        <div class="or-rule">Skaner ścieżki lokalnej</div>
+
+        <div style="display:flex;gap:8px;">
+          <input type="text" id="localFolderPath" placeholder="C:\Users\PC\projekt\kod" spellcheck="false" />
+          <button class="btn-amber" onclick="scanLocalFolder()" style="white-space:nowrap;">SKANUJ</button>
+        </div>
+        <div id="uploadStatus" style="display:none;margin-top:10px;font-family:var(--font-mono);font-size:0.74rem;color:var(--amber);">PRZETWARZANIE ZASOBÓW...</div>
+      </div>
+
+      <!-- MODULE 03: ACTIVE SOURCES LEDGER -->
+      <div class="module" style="border-bottom: none; flex: 1;">
+        <div class="module-header">
+          <div class="module-title">
+            <span class="module-num">03</span>
+            <span>Rejestr źródeł w buforze</span>
+          </div>
+          <button id="btnClearAll" class="btn-danger btn-xs" style="display:none;" onclick="deleteSource('all')">WYCZYŚĆ BUFOR</button>
+        </div>
+
+        <div id="sourcesEmpty" class="ledger-empty">BRAK ZAŁADOWANYCH ŹRÓDEŁ — DODAJ URL LUB PLIKI POWYŻEJ.</div>
+        <div id="sourcesList" class="ledger-list" style="display:none;"></div>
+      </div>
+
+    </aside>
+
+    <!-- RIGHT PANE: INSPECTOR & EXPORT TERMINAL -->
+    <section class="pane-right">
+
+      <!-- TOP EXPORT & CHUNKING MATRIX -->
+      <div class="inspector-toolbar">
+        <div class="export-group">
+          <button class="btn-primary" onclick="downloadExport('md')">Eksportuj .MD</button>
+          <button class="btn-amber" onclick="saveToDisk()">Zapisz na dysku</button>
+          <button class="btn-ghost" onclick="copyFullMarkdown()">Kopiuj pełny bufor</button>
+          <button class="btn-ghost" onclick="downloadExport('json')">RAG .JSON</button>
+          <button class="btn-ghost" onclick="downloadExport('jsonl')">.JSONL</button>
+          <button class="btn-ghost" onclick="openPrintPdf()">Druk PDF</button>
+        </div>
+
+        <div class="rag-params">
+          <span>CHUNK:</span>
+          <input type="number" id="chunkSize" value="1600" min="300" max="20000" step="100" onchange="saveSettings()" title="Maksymalny rozmiar fragmentu RAG w znakach" />
+          <span>OVERLAP:</span>
+          <input type="number" id="chunkOverlap" value="150" min="0" max="2000" step="25" onchange="saveSettings()" title="Zakładka kontekstowa między fragmentami" />
+        </div>
+      </div>
+
+      <!-- VIEWPORT TABS -->
+      <div class="inspector-subbar">
+        <div class="view-switches">
+          <button id="tabMd" class="view-tab active" onclick="switchTab('md')">[ BUFFER // MARKDOWN ]</button>
+          <button id="tabChunks" class="view-tab" onclick="switchTab('chunks')">[ VECTOR // RAG SEGMENTS ]</button>
+        </div>
+        <div id="previewNotice" class="inspector-meta">STATUS: IDLE</div>
+      </div>
+
+      <!-- CODE / DOCUMENT TERMINAL -->
+      <div id="previewBox" class="terminal-viewport">
+        <div class="empty-terminal">
+          <div class="et-code">SYS.READY // AWAITING_INPUT</div>
+          <h3>Terminal ekstrakcji kontekstu technicznego</h3>
+          <p>Wprowadź adres dokumentacji technicznej (Mintlify, GitBook, Docusaurus, Sitemap XML) lub upuść lokalne manuale PDF, pliki DOCX oraz katalogi z kodem źródłowym w panelu po lewej stronie. Wszystkie zasoby zostaną oczyszczone z szumu nawigacyjnego i ustrukturyzowane do czystego formatu Markdown z zachowaniem bloków kodu i tabel.</p>
+        </div>
+      </div>
+
+      <!-- TERMINAL FOOTER BAR -->
+      <footer class="terminal-footer">
+        <span>ENCODING: UTF-8 // PARSER: LXML + CODE-FENCE PRESERVATION</span>
+        <span id="footerPath">TARGET: ./output_manuals/manual_ai.md</span>
+      </footer>
+
+    </section>
+  </main>
+
+  <div id="toast" class="toast"></div>
+
+  <script>
+    let activeJobId = null;
+    let pollTimer = null;
+    let currentTab = 'md';
+    let cachedSummary = null;
+    let cachedChunks = null;
+
+    // Zegar terminalowy w nagłówku
+    function tickClock() {
+      const now = new Date();
+      const t = now.toTimeString().split(' ')[0];
+      document.getElementById('liveClock').textContent = `ONLINE // ${t} CET`;
+    }
+    setInterval(tickClock, 1000);
+    tickClock();
+
+    // Obsługa Drag & Drop
+    const dropzone = document.getElementById('dropzone');
+    ['dragenter', 'dragover'].forEach(evt => {
+      dropzone.addEventListener(evt, e => { e.preventDefault(); dropzone.classList.add('dragover'); });
+    });
+    ['dragleave', 'drop'].forEach(evt => {
+      dropzone.addEventListener(evt, e => { e.preventDefault(); dropzone.classList.remove('dragover'); });
+    });
+    dropzone.addEventListener('drop', e => {
+      if (e.dataTransfer.files && e.dataTransfer.files.length) {
+        handleFiles(e.dataTransfer.files);
+      }
+    });
+
+    // Skrót klawiszowy Ctrl+Enter w polu URL
+    document.getElementById('webUrl').addEventListener('keydown', e => {
+      if (e.key === 'Enter') startCrawl();
+    });
+
+    function showToast(msg, isError = false) {
+      const t = document.getElementById('toast');
+      t.textContent = (isError ? 'ERR // ' : 'OK // ') + msg;
+      t.style.borderLeftColor = isError ? '#ef4444' : '#f59e0b';
+      t.style.display = 'block';
+      clearTimeout(window._toastTimeout);
+      window._toastTimeout = setTimeout(() => { t.style.display = 'none'; }, 4200);
+    }
+
+    function escapeHtml(str) {
+      return String(str || '').replace(/[&<>"']/g, m => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[m]));
+    }
+
+    function updateUI(data) {
+      cachedSummary = data;
+      cachedChunks = null;
+
+      if (data.project_name) {
+        document.getElementById('projectName').value = data.project_name;
+        document.getElementById('footerPath').textContent = `TARGET: ./output_manuals/${data.project_name}.md`;
+      }
+
+      const chars = data.chars || 0;
+      const tokens = data.tokens || 0;
+      const chunks = data.chunks || 0;
+      const sources = data.sources || [];
+      const activeCount = sources.filter(s => s.enabled).length;
+
+      document.getElementById('statChars').textContent = chars.toLocaleString('pl-PL');
+      document.getElementById('statTokens').textContent = tokens.toLocaleString('pl-PL');
+      document.getElementById('statChunks').textContent = chunks.toLocaleString('pl-PL');
+      document.getElementById('statSourcesCount').textContent = `ACTIVE SOURCES: ${activeCount} / ${sources.length}`;
+
+      // Pasek wypełnienia okna kontekstowego (względem 200k tokenów)
+      const meterPct = tokens === 0 ? 0 : Math.min(100, Math.max(4, Math.round((tokens / 200000) * 100)));
+      const meterEl = document.getElementById('tokenMeter');
+      meterEl.style.width = meterPct + '%';
+      meterEl.style.background = tokens > 200000 ? '#ef4444' : '#f59e0b';
+
+      let fitLabel = 'AWAITING PAYLOAD';
+      if (tokens > 0 && tokens <= 120000) fitLabel = 'FITS 128K / 200K / 1M';
+      else if (tokens > 120000 && tokens <= 195000) fitLabel = 'FITS CLAUDE 200K & GEMINI 1M';
+      else if (tokens > 195000 && tokens <= 950000) fitLabel = 'FITS GEMINI 1M / USE RAG';
+      else if (tokens > 950000) fitLabel = 'LARGE CORPUS — USE RAG JSON';
+      document.getElementById('statContextFit').textContent = fitLabel;
+
+      // Rejestr źródeł
+      const emptyEl = document.getElementById('sourcesEmpty');
+      const listEl = document.getElementById('sourcesList');
+      const clearBtn = document.getElementById('btnClearAll');
+
+      if (sources.length === 0) {
+        emptyEl.style.display = 'block';
+        listEl.style.display = 'none';
+        clearBtn.style.display = 'none';
+      } else {
+        emptyEl.style.display = 'none';
+        listEl.style.display = 'flex';
+        clearBtn.style.display = 'inline-flex';
+        listEl.innerHTML = sources.map(s => `
+          <div class="ledger-row ${s.enabled ? '' : 'off'}">
+            <label class="chk-row" style="margin:0;">
+              <input type="checkbox" ${s.enabled ? 'checked' : ''} onchange="toggleSource('${s.id}')" title="Aktywne w eksporcie" />
+            </label>
+            <span class="ledger-type">${escapeHtml(s.type)}</span>
+            <span class="ledger-name" title="${escapeHtml(s.origin)}">${escapeHtml(s.title)}</span>
+            <span class="ledger-vol">${(s.approx_tokens || 0).toLocaleString('pl-PL')} tok</span>
+            <button class="btn-danger btn-xs" onclick="deleteSource('${s.id}')">DEL</button>
+          </div>
+        `).join('');
+      }
+
+      renderPreview();
+    }
+
+    async function renderPreview() {
+      const box = document.getElementById('previewBox');
+      const notice = document.getElementById('previewNotice');
+
+      if (!cachedSummary || !cachedSummary.chars) {
+        notice.textContent = 'STATUS: IDLE';
+        box.innerHTML = `
+          <div class="empty-terminal">
+            <div class="et-code">SYS.READY // AWAITING_INPUT</div>
+            <h3>Terminal ekstrakcji kontekstu technicznego</h3>
+            <p>Wprowadź adres dokumentacji technicznej (Mintlify, GitBook, Docusaurus, Sitemap XML) lub upuść lokalne manuale PDF, pliki DOCX oraz katalogi z kodem źródłowym w panelu po lewej stronie. Wszystkie zasoby zostaną oczyszczone z szumu nawigacyjnego i ustrukturyzowane do czystego formatu Markdown z zachowaniem bloków kodu i tabel.</p>
+          </div>`;
+        return;
+      }
+
+      if (currentTab === 'md') {
+        notice.textContent = cachedSummary.preview_truncated
+          ? 'PREVIEW: FIRST 12,000 CHARS (FULL BUFFER ON EXPORT)'
+          : 'PREVIEW: 100% BUFFER LOADED';
+        box.textContent = cachedSummary.preview + (
+          cachedSummary.preview_truncated
+            ? '\n\n// --- [PODGLĄD SKRÓCONY DLA PŁYNNOŚCI INTERFEJSU — EKSPORT I KOPIOWANIE ZAWIERAJĄ 100% DOKUMENTU] ---'
+            : ''
+        );
+      } else {
+        notice.textContent = 'VECTOR INSPECTOR // FIRST 25 SEGMENTS';
+        if (!cachedChunks) {
+          box.textContent = '// ŁADOWANIE STRUKTURY WEKTOROWEJ RAG...';
+          const res = await fetch('/api/export/json');
+          cachedChunks = await res.json();
+        }
+        const sample = cachedChunks.slice(0, 25).map(c =>
+          `┌── SEGMENT #${String(c.id).padStart(3, '0')} // ${c.chars} CHARS (~${c.approx_tokens} TOK) // META: ${JSON.stringify(c.metadata)}\n` +
+          `└──\n${c.content}`
+        ).join('\n\n' + '═'.repeat(76) + '\n\n');
+        box.textContent = sample || '// BRAK WYGENEROWANYCH SEGMENTÓW RAG.';
+      }
+    }
+
+    function switchTab(tab) {
+      currentTab = tab;
+      document.getElementById('tabMd').classList.toggle('active', tab === 'md');
+      document.getElementById('tabChunks').classList.toggle('active', tab === 'chunks');
+      renderPreview();
+    }
+
+    async function saveSettings() {
+      const payload = {
+        project_name: document.getElementById('projectName').value,
+        chunk_size: parseInt(document.getElementById('chunkSize').value, 10) || 1600,
+        chunk_overlap: parseInt(document.getElementById('chunkOverlap').value, 10) || 150,
+      };
+      const res = await fetch('/api/settings', {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify(payload),
+      });
+      const data = await res.json();
+      updateUI(data);
+    }
+
+    async function discoverPages() {
+      const btn = document.getElementById('btnDiscover');
+      btn.disabled = true;
+      btn.textContent = 'SKANOWANIE...';
+
+      const fd = new FormData();
+      fd.append('url', document.getElementById('webUrl').value);
+      fd.append('path_filter', document.getElementById('pathFilter').value);
+      fd.append('max_pages', document.getElementById('maxPages').value);
+      fd.append('mode', document.getElementById('crawlMode').value);
+
+      try {
+        const res = await fetch('/api/discover', { method: 'POST', body: fd });
+        const data = await res.json();
+        if (data.status !== 'ok') {
+          showToast(data.message || 'Błąd indeksowania', true);
+          return;
+        }
+
+        const box = document.getElementById('discoverBox');
+        const list = document.getElementById('discoverList');
+        const banner = document.getElementById('llmsBanner');
+        document.getElementById('discoverTitle').textContent = `INDEXED: ${data.count} URLS [${data.method.toUpperCase()}]`;
+
+        if (data.llms_files && data.llms_files.length > 0) {
+          banner.style.display = 'block';
+          banner.innerHTML = `WYKRYTO NATYWNY PLIK AI: <strong>${escapeHtml(data.llms_files[0])}</strong> &mdash; <a href="#" style="color:#fff;text-decoration:underline;" onclick="useLlmsFile('${escapeHtml(data.llms_files[0])}');return false;">POBIERZ BEZPOŚREDNIO</a>`;
+        } else {
+          banner.style.display = 'none';
+        }
+
+        list.innerHTML = data.urls.map((u, idx) => `
+          <label class="disc-row">
+            <input type="checkbox" class="disc-chk" value="${escapeHtml(u)}" checked style="accent-color:#f59e0b;" />
+            <span title="${escapeHtml(u)}">${String(idx + 1).padStart(2, '0')} // ${escapeHtml(u)}</span>
+          </label>
+        `).join('');
+        box.style.display = 'block';
+      } catch (e) {
+        showToast('Błąd połączenia podczas indeksowania podstron.', true);
+      } finally {
+        btn.disabled = false;
+        btn.textContent = 'Indeksuj podstrony';
+      }
+    }
+
+    function useLlmsFile(llmsUrl) {
+      document.getElementById('webUrl').value = llmsUrl;
+      document.getElementById('crawlMode').value = 'single';
+      document.getElementById('discoverBox').style.display = 'none';
+      startCrawl();
+    }
+
+    function toggleAllDiscovered(state) {
+      document.querySelectorAll('.disc-chk').forEach(c => c.checked = state);
+    }
+
+    function crawlSelectedDiscovered() {
+      const urls = Array.from(document.querySelectorAll('.disc-chk:checked')).map(c => c.value);
+      if (!urls.length) {
+        showToast('Zaznacz co najmniej jeden adres URL.', true);
+        return;
+      }
+      document.getElementById('discoverBox').style.display = 'none';
+      startCrawl(urls);
+    }
+
+    async function startCrawl(explicitUrls = null) {
+      const btn = document.getElementById('btnCrawl');
+      const panel = document.getElementById('progressPanel');
+      btn.disabled = true;
+      panel.style.display = 'block';
+      document.getElementById('progressBar').style.width = '4%';
+      document.getElementById('progressPhase').textContent = 'INICJALIZACJA SILNIKA...';
+      document.getElementById('progressCount').textContent = '0 / --';
+      document.getElementById('progressUrl').textContent = '';
+
+      const fd = new FormData();
+      fd.append('url', document.getElementById('webUrl').value);
+      fd.append('path_filter', document.getElementById('pathFilter').value);
+      fd.append('max_pages', document.getElementById('maxPages').value);
+      fd.append('mode', document.getElementById('crawlMode').value);
+      fd.append('replace_existing', document.getElementById('replaceOnCrawl').checked);
+      if (explicitUrls) {
+        fd.append('selected_urls_json', JSON.stringify(explicitUrls));
+      }
+
+      try {
+        const res = await fetch('/api/crawl/start', { method: 'POST', body: fd });
+        const data = await res.json();
+        if (data.status !== 'ok') {
+          showToast(data.message || 'Nie udało się uruchomić zadania.', true);
+          btn.disabled = false;
+          panel.style.display = 'none';
+          return;
+        }
+        activeJobId = data.job_id;
+        pollCrawlStatus();
+      } catch (e) {
+        showToast('Brak połączenia z lokalnym serwerem.', true);
+        btn.disabled = false;
+        panel.style.display = 'none';
+      }
+    }
+
+    async function pollCrawlStatus() {
+      if (!activeJobId) return;
+      try {
+        const res = await fetch(`/api/crawl/status/${activeJobId}`);
+        const job = await res.json();
+
+        document.getElementById('progressPhase').textContent = (job.phase || 'PRZETWARZANIE').toUpperCase();
+        const total = job.total || 0;
+        const done = job.completed || 0;
+        document.getElementById('progressCount').textContent = total ? `${done}/${total} [OK:${job.succeeded}]` : 'DISCOVERY...';
+        document.getElementById('progressUrl').textContent = job.current_url || '';
+        const pct = total > 0 ? Math.min(100, Math.round((done / total) * 100)) : 12;
+        document.getElementById('progressBar').style.width = pct + '%';
+
+        if (job.status === 'running') {
+          pollTimer = setTimeout(pollCrawlStatus, 380);
+        } else {
+          document.getElementById('btnCrawl').disabled = false;
+          if (job.status === 'done' || job.status === 'cancelled') {
+            if (job.summary) updateUI(job.summary);
+            showToast(`Zakończono ekstrakcję: ${job.succeeded} podstron dodano do bufora.`);
+            setTimeout(() => { document.getElementById('progressPanel').style.display = 'none'; }, 1600);
+          } else {
+            showToast(job.message || 'Błąd ekstrakcji dokumentacji.', true);
+            document.getElementById('progressPanel').style.display = 'none';
+          }
+          activeJobId = null;
+        }
+      } catch (e) {
+        document.getElementById('btnCrawl').disabled = false;
+        activeJobId = null;
+      }
+    }
+
+    async function stopActiveCrawl() {
+      if (activeJobId) {
+        await fetch(`/api/crawl/stop/${activeJobId}`, { method: 'POST' });
+        showToast('Zatrzymano zadanie — pobrane dotychczas strony zachowano.');
+      }
+    }
+
+    async function handleFiles(files) {
+      if (!files || !files.length) return;
+      const status = document.getElementById('uploadStatus');
+      status.style.display = 'block';
+      status.textContent = `PRZETWARZANIE PLIKÓW (${files.length})...`;
+
+      const fd = new FormData();
+      for (const f of files) fd.append('files', f);
+
+      try {
+        const res = await fetch('/api/upload', { method: 'POST', body: fd });
+        const data = await res.json();
+        if (data.status === 'ok') {
+          updateUI(data);
+          showToast(`Zaindeksowano zasoby plikowe (${data.processed_files}).`);
+        } else {
+          showToast('Błąd przetwarzania plików.', true);
+        }
+      } catch (e) {
+        showToast('Błąd transferu plików.', true);
+      } finally {
+        status.style.display = 'none';
+        document.getElementById('fileInput').value = '';
+        document.getElementById('dirInput').value = '';
+      }
+    }
+
+    async function scanLocalFolder() {
+      const pathVal = document.getElementById('localFolderPath').value.trim();
+      if (!pathVal) {
+        showToast('Podaj pełną ścieżkę lokalnego katalogu.', true);
+        return;
+      }
+      const status = document.getElementById('uploadStatus');
+      status.style.display = 'block';
+      status.textContent = 'SKANOWANIE DRZEWA KATALOGÓW...';
+
+      const fd = new FormData();
+      fd.append('folder_path', pathVal);
+
+      try {
+        const res = await fetch('/api/scan_folder', { method: 'POST', body: fd });
+        const data = await res.json();
+        if (data.status === 'ok') {
+          updateUI(data);
+          showToast('Zeskanowano katalog lokalny i dodano do bufora.');
+        } else {
+          showToast(data.message || 'Nie udało się zeskanować katalogu.', true);
+        }
+      } catch (e) {
+        showToast('Błąd komunikacji z serwerem.', true);
+      } finally {
+        status.style.display = 'none';
+      }
+    }
+
+    async function deleteSource(id) {
+      const res = await fetch(`/api/sources/${id}`, { method: 'DELETE' });
+      const data = await res.json();
+      updateUI(data);
+    }
+
+    async function toggleSource(id) {
+      const res = await fetch(`/api/sources/${id}/toggle`, { method: 'POST' });
+      const data = await res.json();
+      updateUI(data);
+    }
+
+    function downloadExport(fmt) {
+      if (!cachedSummary || !cachedSummary.chars) {
+        showToast('Bufor jest pusty — załaduj najpierw źródła.', true);
+        return;
+      }
+      window.location.href = `/api/export/${fmt}`;
+    }
+
+    function openPrintPdf() {
+      if (!cachedSummary || !cachedSummary.chars) {
+        showToast('Bufor jest pusty — załaduj najpierw źródła.', true);
+        return;
+      }
+      window.open('/api/export/html_print', '_blank');
+    }
+
+    async function copyFullMarkdown() {
+      if (!cachedSummary || !cachedSummary.chars) {
+        showToast('Bufor jest pusty.', true);
+        return;
+      }
+      try {
+        const res = await fetch('/api/full_markdown');
+        const data = await res.json();
+        await navigator.clipboard.writeText(data.markdown);
+        showToast(`Skopiowano pełny bufor (${data.chars.toLocaleString('pl-PL')} znaków) do schowka.`);
+      } catch (e) {
+        showToast('Błąd dostępu do schowka.', true);
+      }
+    }
+
+    async function saveToDisk() {
+      if (!cachedSummary || !cachedSummary.chars) {
+        showToast('Bufor jest pusty.', true);
+        return;
+      }
+      const res = await fetch('/api/save_disk', { method: 'POST' });
+      const data = await res.json();
+      if (data.status === 'ok') {
+        showToast(`Zapisano na dysku: ${data.md_file}`);
+      } else {
+        showToast(data.message || 'Błąd zapisu na dysku.', true);
+      }
+    }
+
+    fetch('/api/state').then(r => r.json()).then(updateUI).catch(() => {});
+  </script>
+</body>
+</html>
